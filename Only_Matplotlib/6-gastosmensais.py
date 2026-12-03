@@ -1,5 +1,6 @@
 
 import pandas as pd
+import matplotlib.pyplot as plt
 
 dados = {
     "data": [
@@ -41,3 +42,18 @@ dados = {
 }
 df = pd.DataFrame(dados)
 df["data"] = pd.to_datetime(df["data"])
+
+fig , (ax1,ax2) =  plt.subplots(1, 2, figsize=(12, 6))
+
+linhas = ax1.plot(df["data"], df["valor"])
+
+ax1.set_title("mes de novembro")
+ax1.set_xlabel("datas")
+ax1.set_ylabel("valores")
+
+pizza = ax2.bar(df["categoria"], df["valor"])
+
+ax2.set_title("barras")
+
+plt.tight_layout()
+plt.show()
