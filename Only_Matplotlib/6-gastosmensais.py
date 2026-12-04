@@ -43,10 +43,17 @@ dados = {
 df = pd.DataFrame(dados)
 df["data"] = pd.to_datetime(df["data"])
 
-fig , (ax1,ax2) =  plt.subplots(1, 2, figsize=(12, 6))
+fig = plt.figure(figsize=(12, 6), constrained_layout=True)
+
+gs = fig.add_gridspec(2, 2)
+ax1 = fig.add_subplot(gs[0, :])
+ax2 = fig.add_subplot(gs[1, 0])
+ax3 = fig.add_subplot(gs[1, 1])
+
 
 linhas = ax1.plot(df["data"], df["valor"])
 
+ax1.grid(True)
 ax1.set_title("mes de novembro")
 ax1.set_xlabel("datas")
 ax1.set_ylabel("valores")
@@ -55,5 +62,8 @@ pizza = ax2.bar(df["categoria"], df["valor"])
 
 ax2.set_title("barras")
 
-plt.tight_layout()
+barrahorintal = ax3.barh(df["categoria"], df["valor"])
+ax3.set_title("barras horizontais")
+
+
 plt.show()
